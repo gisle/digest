@@ -52,10 +52,19 @@ Digest::file - Calculate digests of files
 
 =head1 DESCRIPTION
 
-This module provide 3 convenience functions to calculate the digest
+This module provide convenience functions to calculate the digest
 of files.  The following functions are provided:
 
 =over
+
+=item digest_file_ctx( $file, $algorithm, [$arg,...] )
+
+This function will open the given file, feed its content to a new
+digest context of the given algorithm, and return the context object.
+This is useful when you need to access the context directly rather than
+just getting the final digest value.
+
+The $algorithm and optional arguments are passed to C<< Digest->new() >>.
 
 =item digest_file( $file, $algorithm, [$arg,...] )
 
